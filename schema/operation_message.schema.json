@@ -1,0 +1,363 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.local/schemas/podft/operation_message-1.0.json",
+  "title": "Сообщение об операции, поступающее в подсистему детектирования (115-ФЗ)",
+  "type": "object",
+  "required": [
+    "operation_id",
+    "timestamp",
+    "amount",
+    "currency",
+    "client_id",
+    "source",
+    "counterparty_in_sanctions_list"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "operation_id": {
+      "type": "string",
+      "pattern": "^OP-[A-Z0-9]{10}$",
+      "description": "Идентификатор операции источника данных."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2})$",
+      "minimum": "2026-01-01T00:00:00Z",
+      "maximum": "2026-12-23T17:37:41Z",
+      "description": "Момент операции, ISO 8601 с часовой зоной; не позже now+5 мин."
+    },
+    "amount": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000000000000,
+      "multipleOf": 0.01,
+      "description": "Сумма операции, не более 2 знаков после запятой."
+    },
+    "currency": {
+      "enum": [
+        "RUB",
+        "USD",
+        "EUR"
+      ]
+    },
+    "client_id": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 22,
+      "pattern": "^C-[0-9A-Z]{8,20}$",
+      "description": "Идентификатор клиента: префикс C- и 8-20 знаков."
+    },
+    "source": {
+      "enum": [
+        "FEED",
+        "RULE",
+        "MODEL",
+        "HUMAN"
+      ]
+    },
+    "risk_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "rule_code": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$"
+    },
+    "counterparty_in_sanctions_list": {
+      "type": "boolean"
+    },
+    "client_segment": {
+      "enum": [
+        "ФИЗ",
+        "ЮР",
+        "ИП"
+      ]
+    },
+    "operation_code": {
+      "type": "string",
+      "pattern": "^[0-9]{4}$"
+    },
+    "direction": {
+      "enum": [
+        "IN",
+        "OUT"
+      ]
+    },
+    "cash_form": {
+      "type": "boolean"
+    },
+    "counterparty_id": {
+      "type": "string"
+    },
+    "counterparty_segment": {
+      "enum": [
+        "ФИЗ",
+        "ЮР",
+        "ИП",
+        ""
+      ]
+    },
+    "counterparty_type": {
+      "type": "string"
+    },
+    "counterparty_country": {
+      "type": "string"
+    },
+    "economic_basis": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "document_code": {
+      "type": "string"
+    },
+    "document_purpose": {
+      "type": "string"
+    },
+    "nonresident": {
+      "type": "string"
+    },
+    "wage_payment": {
+      "type": "boolean"
+    },
+    "budget_source": {
+      "type": "boolean"
+    },
+    "transit_character": {
+      "type": "boolean"
+    },
+    "dormant_90d": {
+      "type": "boolean"
+    },
+    "outflow_other_bank_same_day": {
+      "type": "boolean"
+    },
+    "no_hoz_operations": {
+      "type": "boolean"
+    },
+    "corporate_card": {
+      "type": "boolean"
+    },
+    "end_of_day_withdrawal": {
+      "type": "boolean"
+    },
+    "counterparty_transit_flags": {
+      "type": "boolean"
+    },
+    "cash_compensation_suspect": {
+      "type": "boolean"
+    },
+    "inflow_from_legal_entity": {
+      "type": "boolean"
+    },
+    "rospf_list_hit": {
+      "type": "boolean"
+    },
+    "ft_indicator_hit": {
+      "type": "boolean"
+    },
+    "client_in_cb_warning_list": {
+      "type": "boolean"
+    },
+    "counterparty_in_cb_warning_list": {
+      "type": "boolean"
+    },
+    "lease_finished": {
+      "type": "boolean"
+    },
+    "transferee_is_third_party": {
+      "type": "boolean"
+    },
+    "nonresident_party": {
+      "type": "boolean"
+    },
+    "sim_used_by_third_party": {
+      "type": "boolean"
+    },
+    "real_estate_flag": {
+      "type": "boolean"
+    },
+    "econ_sense_missing": {
+      "type": "boolean"
+    },
+    "agreement_mismatch": {
+      "type": "boolean"
+    },
+    "distinct_senders_1d": {
+      "type": "number"
+    },
+    "inflow_sum_1d": {
+      "type": "number"
+    },
+    "cash_out_24h_ratio": {
+      "type": "number"
+    },
+    "cash_out_1d": {
+      "type": "number"
+    },
+    "market_price_ratio": {
+      "type": "number"
+    },
+    "outflow_lag_days": {
+      "type": "number"
+    },
+    "tax_share": {
+      "type": "number"
+    },
+    "purpose_match_share": {
+      "type": "number"
+    },
+    "cash_share_week": {
+      "type": "number"
+    },
+    "corporate_cards_count": {
+      "type": "number"
+    },
+    "single_cash_amount_ceiling_hit": {
+      "type": "number"
+    },
+    "payouts_to_individuals_count_30d": {
+      "type": "number"
+    },
+    "payouts_to_individuals_share": {
+      "type": "number"
+    },
+    "scrap_cash_share": {
+      "type": "number"
+    },
+    "registration_age_days": {
+      "type": "number"
+    },
+    "authorized_capital_rub": {
+      "type": "number"
+    },
+    "same_payee_ops_today": {
+      "type": "number"
+    },
+    "same_payee_sum_today": {
+      "type": "number"
+    },
+    "new_counterparties_30d": {
+      "type": "number"
+    },
+    "monthly_turnover_avg": {
+      "type": "number"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "FEED"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "rule_code"
+              ]
+            },
+            {
+              "required": [
+                "risk_score"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "MODEL"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "required": [
+          "risk_score"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "rule_code"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "RULE"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "required": [
+          "rule_code"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "risk_score"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "HUMAN"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "rule_code"
+              ]
+            },
+            {
+              "required": [
+                "risk_score"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

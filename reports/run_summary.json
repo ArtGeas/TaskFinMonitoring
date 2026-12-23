@@ -1,0 +1,122 @@
+{
+  "datasets": {
+    "ds1_clean": {
+      "rows": 320,
+      "PASS": 320,
+      "FAIL": 0,
+      "ESCALATE": 0,
+      "expected_status_hits": {
+        "CLEAR": 320
+      },
+      "mismatches": 0,
+      "fired_rule_codes": [],
+      "queues": {
+        "Q-RULE": 0,
+        "Q-MODEL": 0,
+        "Q-HUMAN": 0
+      }
+    },
+    "ds2_fan_cashout": {
+      "rows": 171,
+      "PASS": 168,
+      "FAIL": 0,
+      "ESCALATE": 3,
+      "expected_status_hits": {
+        "UNUSUAL": 164,
+        "PENDING_HUMAN": 3,
+        "CLEAR": 4
+      },
+      "mismatches": 0,
+      "fired_rule_codes": [
+        "1101",
+        "1103",
+        "1187",
+        "1206",
+        "1402",
+        "1411",
+        "1414",
+        "1428",
+        "1429",
+        "1430",
+        "1432",
+        "1433",
+        "1434",
+        "2201",
+        "2250",
+        "2301",
+        "2303"
+      ],
+      "queues": {
+        "Q-RULE": 164,
+        "Q-MODEL": 0,
+        "Q-HUMAN": 3
+      }
+    },
+    "ds3_boundary_flk": {
+      "rows": 16,
+      "PASS": 7,
+      "FAIL": 0,
+      "ESCALATE": 9,
+      "expected_status_hits": {
+        "CLEAR": 4,
+        "PENDING_HUMAN": 9,
+        "UNUSUAL": 3
+      },
+      "mismatches": 0,
+      "fired_rule_codes": [
+        "1101",
+        "1411",
+        "1430",
+        "2201"
+      ],
+      "queues": {
+        "Q-RULE": 3,
+        "Q-MODEL": 0,
+        "Q-HUMAN": 9
+      }
+    },
+    "ds4_model_scores": {
+      "rows": 140,
+      "PASS": 45,
+      "FAIL": 0,
+      "ESCALATE": 95,
+      "expected_status_hits": {
+        "PENDING_HUMAN": 95,
+        "CLEAR": 35,
+        "REVIEW_LATER": 10
+      },
+      "mismatches": 0,
+      "fired_rule_codes": [],
+      "queues": {
+        "Q-RULE": 0,
+        "Q-MODEL": 10,
+        "Q-HUMAN": 95
+      }
+    },
+    "ds5_schema_failures": {
+      "rows": 116,
+      "PASS": 13,
+      "FAIL": 103,
+      "ESCALATE": 0,
+      "expected_status_hits": {
+        "REJECTED": 103,
+        "CLEAR": 13
+      },
+      "mismatches": 0,
+      "fired_rule_codes": [],
+      "queues": {
+        "Q-RULE": 0,
+        "Q-MODEL": 0,
+        "Q-HUMAN": 0
+      }
+    }
+  },
+  "acceptance": {
+    "total_rows": 763,
+    "clean_rejects": 0,
+    "clean_mismatches": 0,
+    "failures_missed": 0,
+    "suspicious_assigned_by_machine": 0,
+    "all_checks_passed": true
+  }
+}
