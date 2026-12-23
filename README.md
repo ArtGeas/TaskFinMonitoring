@@ -10,7 +10,6 @@ pip install -r requirements.txt
 ## Быстрый запуск (одна команда)
 
 ```bash
-cd podft_detect
 python3 tools/run_all.py
 ```
 
